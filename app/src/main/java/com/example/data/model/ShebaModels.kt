@@ -107,7 +107,7 @@ data class FamilyMember(
     val gender: String = "Male",
     val bloodGroup: String = "O+",
     val chronicConditions: String = "None",
-    val phone: String = "+8801700000000",
+    val phone: String = "",
     @ServerTimestamp val createdAt: Timestamp? = null,
     @ServerTimestamp val updatedAt: Timestamp? = null
 )
@@ -142,12 +142,6 @@ data class GenericMedicineItem(
     val topBrandsBd: List<String> // Square, Incepta, Beximco, Renata, Healthcare
 )
 
-object PatientLoginCredentialSession {
-    var loginMethod: String = "GOOGLE_CLOUD" // GOOGLE_CLOUD, PHONE_PASSWORD, EMAIL_PHONE_PASSWORD
-    var linkedPhone: String = "+8801700000000"
-    var linkedEmail: String = "demo.patient@example.com"
-    var passwordMasked: String = "••••••••"
-}
 
 data class DoctorProfile(
     val id: String,

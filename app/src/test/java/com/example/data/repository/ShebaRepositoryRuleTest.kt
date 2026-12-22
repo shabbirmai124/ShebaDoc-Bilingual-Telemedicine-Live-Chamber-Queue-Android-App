@@ -23,7 +23,7 @@ class ShebaRepositoryRuleTest : FirestoreEmulatorTestBase() {
         val bookResult = withTimeout(DEFAULT_TIMEOUT_MS) {
             repository.bookAppointment(
                 doctor = sampleDoctor,
-                patientName = "Rahim Mia",
+                patientName = "Demo Patient A",
                 patientRelation = "Father",
                 appointmentDate = "2026-11-18",
                 timeSlot = "06:30 PM - 07:30 PM",
@@ -56,7 +56,7 @@ class ShebaRepositoryRuleTest : FirestoreEmulatorTestBase() {
         val appointmentId = withTimeout(DEFAULT_TIMEOUT_MS) {
             repository.bookAppointment(
                 doctor = sampleDoctor,
-                patientName = "Karim Uddin",
+                patientName = "Demo Patient B",
                 patientRelation = "Self",
                 appointmentDate = "2026-11-19",
                 timeSlot = "05:30 PM - 06:30 PM",

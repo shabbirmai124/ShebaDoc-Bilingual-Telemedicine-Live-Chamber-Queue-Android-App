@@ -6,7 +6,7 @@
       "type": "object",
       "properties": {
         "userId": { "type": "string", "description": "Authenticated owner UID" },
-        "doctorId": { "type": "string", "description": "ID of the BMDC-verified specialist doctor" },
+        "doctorId": { "type": "string", "description": "Synthetic demo specialist ID (academic simulation only)" },
         "doctorNameEn": { "type": "string", "description": "Doctor name in English" },
         "doctorNameBn": { "type": "string", "description": "Doctor name in Bangla" },
         "specialtyEn": { "type": "string", "description": "Specialty in English" },
@@ -74,7 +74,7 @@
         "doctorNameBn": { "type": "string", "description": "Doctor name in Bangla" },
         "specialtyEn": { "type": "string", "description": "Doctor specialty in English" },
         "specialtyBn": { "type": "string", "description": "Doctor specialty in Bangla" },
-        "bmdcRegNo": { "type": "string", "description": "Verified BMDC registration number" },
+        "bmdcRegNo": { "type": "string", "description": "Synthetic/fictional demo registration ID (not an official license)" },
         "patientName": { "type": "string", "description": "Patient name" },
         "patientAge": { "type": "integer", "description": "Patient age in years" },
         "diagnosisEn": { "type": "string", "description": "Clinical diagnosis in English" },

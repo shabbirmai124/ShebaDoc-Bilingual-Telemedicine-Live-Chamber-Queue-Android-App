@@ -1353,7 +1353,7 @@ fun AddFamilyMemberModal(
     val bloodGroups = listOf("O+", "A+", "B+", "AB+", "O-", "B-")
     var selectedBlood by remember { mutableStateOf("B+") }
     var chronicConditions by remember { mutableStateOf("Hypertension, Diabetes") }
-    var phone by remember { mutableStateOf("+8801700000000") }
+    var phone by remember { mutableStateOf("") }
 
     Dialog(onDismissRequest = onDismiss) {
         Surface(
@@ -1377,7 +1377,7 @@ fun AddFamilyMemberModal(
                 OutlinedTextField(
                     value = fullName,
                     onValueChange = { fullName = it },
-                    label = { Text(tr(lang, "Full Name (e.g., Abdul Karim)", "পূর্ণ নাম (যেমনঃ আব্দুল করিম)")) },
+                    label = { Text(tr(lang, "Synthetic Name (e.g., Demo Member A)", "নমুনা নাম (যেমনঃ ডেমো সদস্য এ)")) },
                     singleLine = true,
                     modifier = Modifier
                         .fillMaxWidth()

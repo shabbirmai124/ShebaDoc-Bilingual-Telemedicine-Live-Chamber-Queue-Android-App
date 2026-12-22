@@ -108,7 +108,6 @@ import com.example.data.model.Appointment
 import com.example.data.model.BangladeshMedicalCatalog
 import com.example.data.model.DoctorProfile
 import com.example.data.model.FamilyMember
-import com.example.data.model.PatientLoginCredentialSession
 import com.example.data.model.Prescription
 import com.example.data.model.RefundClaim
 import com.example.data.model.formatBdt
@@ -220,8 +219,8 @@ fun ShebaMainScreen(
                             Text(
                                 text = tr(
                                     lang,
-                                    "Prototype Demo • Synthetic Health Data",
-                                    "প্রোটোটাইপ ডেমো • নমুনা স্বাস্থ্য ডাটা"
+                                    "Academic Simulation • Synthetic Data Only",
+                                    "শিক্ষামূলক সিমুলেশন • শুধুমাত্র নমুনা ডাটা"
                                 ),
                                 style = MaterialTheme.typography.labelMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -387,6 +386,25 @@ fun ShebaMainScreen(
                     .fillMaxSize()
                     .widthIn(max = 760.dp)
             ) {
+            // Persistent bold academic/educational warning visible across all tabs
+            Surface(
+                color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag("global_academic_warning_banner")
+            ) {
+                Text(
+                    text = tr(
+                        lang,
+                        "⚠ ACADEMIC SIMULATION ONLY — NOT A REAL MEDICAL SERVICE. No real patient data, doctor licenses, or medical advice. Never use for real healthcare.",
+                        "⚠ শুধুমাত্র শিক্ষামূলক সিমুলেশন — বাস্তব চিকিৎসা সেবা নয়। কোনো বাস্তব রোগীর তথ্য, ডাক্তারের লাইসেন্স বা আসল পরামর্শ নেই।"
+                    ),
+                    style = MaterialTheme.typography.labelSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onPrimary,
+                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 7.dp)
+                )
+            }
             if (statusBanner != null) {
                 Surface(
                     color = MaterialTheme.colorScheme.primary,
@@ -725,11 +743,11 @@ private fun DoctorsAndTriageTab(
                     Text(
                         text = tr(
                             lang,
-                            "PROTOTYPE / DEMO DATA: All doctor profiles, hospitals, fees, serial queues, and verification badges below are synthetic examples — NOT official BMDC records or real medical profiles.",
-                            "প্রোটোটাইপ / ডেমো ডাটা: নিচের সকল ডাক্তার প্রোফাইল, হাসপাতাল, ফি, সিরিয়াল এবং ভেরিফিকেশন ব্যাজ সম্পূর্ণ নমুনা (সিনথেটিক) উদাহরণ — অফিশিয়াল বিএমডিসি বা বাস্তব প্রোফাইল নয়।"
+                            "IMPORTANT — ACADEMIC SIMULATION PROTOTYPE: All doctor profiles, hospitals, fees, serial queues, prescriptions, and verification badges are 100% synthetic/fictional examples. NOT real healthcare or official BMDC records.",
+                            "জরুরি — শিক্ষামূলক সিমুলেশন প্রোটোটাইপ: নিচের সকল ডাক্তার প্রোফাইল, হাসপাতাল, ফি, সিরিয়াল, প্রেসক্রিপশন এবং ভেরিফিকেশন ব্যাজ ১০০% কাল্পনিক নমুনা উদাহরণ। এটি বাস্তব স্বাস্থ্যসেবা বা অফিশিয়াল বিএমডিসি রেকর্ড নয়।"
                         ),
                         style = MaterialTheme.typography.bodySmall,
-                        fontWeight = FontWeight.Medium,
+                        fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface
                     )
                 }
@@ -1351,8 +1369,8 @@ private fun LiveSerialQueueTab(
             Text(
                 text = tr(
                     lang,
-                    "Sign in with Google, Bangladesh Phone (+880), or Email to book a real chamber token, sync vitals ahead of time, switch to 32kbps audio, or claim an instant ৳0-fee refund.",
-                    "গুগল, মোবাইল নম্বর (+৮৮০) বা ইমেইল দিয়ে লগইন করে সিরিয়াল বুক করুন, লাইভ সিরিয়াল দেখুন অথবা ৳০ চার্জে তাৎক্ষণিক রিফান্ড নিন।"
+                    "Sign in with Google to test simulated chamber tokens, sample vitals, and escrow refund flows using synthetic data only.",
+                    "শুধুমাত্র নমুনা ডাটা ব্যবহার করে সিমুলেটেড সিরিয়াল টোকেন, ভাইটালস ও রিফান্ড ফ্লো পরীক্ষা করতে গুগল দিয়ে লগইন করুন।"
                 ),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -2091,8 +2109,8 @@ private fun ProtectionAndFamilyTab(
             Text(
                 text = tr(
                     lang,
-                    "Sign in with Google, Bangladesh Phone (+880), or Email + Password to save family profiles (Father, Mother, Spouse, Child) and manage instant bKash/Nagad TrxID recoveries.",
-                    "গুগল, মোবাইল নম্বর (+৮৮০) অথবা ইমেইল ও পাসওয়ার্ড দিয়ে লগইন করে পরিবারের হেলথ প্রোফাইল এবং বিকাশ/নগদ TrxID রিকভারি পরিচালনা করুন।"
+                    "Sign in with Google to test user-scoped synthetic profiles and simulated TrxID recovery records. Do NOT enter real patient data, NIDs, or personal medical records.",
+                    "শুধুমাত্র নমুনা প্রোফাইল ও সিমুলেটেড TrxID রেকর্ড পরীক্ষা করতে গুগল দিয়ে লগইন করুন। বাস্তব রোগীর তথ্য বা এনআইডি দেবেন না।"
                 ),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -2115,18 +2133,14 @@ private fun ProtectionAndFamilyTab(
 
     val claims = (refundClaimsState as? UiState.Success)?.data ?: emptyList()
     val members = (familyMembersState as? UiState.Success)?.data ?: emptyList()
-
-    var phoneField by remember { mutableStateOf(PatientLoginCredentialSession.linkedPhone) }
-    var emailField by remember { mutableStateOf(Firebase.auth.currentUser?.email ?: PatientLoginCredentialSession.linkedEmail) }
-    var passwordField by remember { mutableStateOf("ShebaDoc#2026") }
-    var credentialsSavedNotice by remember { mutableStateOf(false) }
+    val activeGoogleEmail = Firebase.auth.currentUser?.email ?: tr(lang, "Sandbox User", "স্যান্ডবক্স ব্যবহারকারী")
 
     LazyColumn(
         contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 88.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
         modifier = Modifier.fillMaxSize()
     ) {
-        // Section 0: Google + Phone + Email + Password Identity & Login Manager
+        // Section 0: Google Sign-In Session & Synthetic Data Notice (No Hardcoded Passwords)
         item {
             Card(
                 shape = RoundedCornerShape(18.dp),
@@ -2144,18 +2158,14 @@ private fun ProtectionAndFamilyTab(
                             Text(
                                 text = tr(
                                     lang,
-                                    "Multi-Channel Login & Identity Hub",
-                                    "লগইন ও অ্যাকাউন্ট নিরাপত্তা কেন্দ্র (গুগল + মোবাইল + ইমেইল)"
+                                    "Google Auth Session (Simulation Sandbox)",
+                                    "গুগল অথ সেশন (সিমুলেশন স্যান্ডবক্স)"
                                 ),
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold
                             )
                             Text(
-                                text = tr(
-                                    lang,
-                                    "Google Cloud Auth + Bangladesh Phone (+880), Email & Password",
-                                    "গুগল ক্লাউড সিন্ক + বাংলাদেশ মোবাইল নম্বর (+৮৮০), ইমেইল ও পাসওয়ার্ড"
-                                ),
+                                text = activeGoogleEmail,
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -2173,83 +2183,28 @@ private fun ProtectionAndFamilyTab(
                         }
                     }
 
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Text(
+                        text = tr(
+                            lang,
+                            "Do NOT store real patient names, phone numbers, NIDs, or medical advice in this academic prototype.",
+                            "এই শিক্ষামূলক প্রোটোটাইপে কখনোই বাস্তব রোগীর নাম, ফোন নম্বর, এনআইডি বা চিকিৎসা তথ্য সংরক্ষণ করবেন না।"
+                        ),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+
                     Spacer(modifier = Modifier.height(10.dp))
-
-                    OutlinedTextField(
-                        value = phoneField,
-                        onValueChange = {
-                            phoneField = it
-                            credentialsSavedNotice = false
-                        },
-                        label = { Text(tr(lang, "Linked Login Phone Number (+880)", "লগইন মোবাইল নম্বর (+৮৮০)")) },
-                        singleLine = true,
+                    OutlinedButton(
+                        onClick = onSwitchAccountOrSignOut,
+                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
                         modifier = Modifier.fillMaxWidth()
-                    )
-                    Spacer(modifier = Modifier.height(8.dp))
-                    OutlinedTextField(
-                        value = emailField,
-                        onValueChange = {
-                            emailField = it
-                            credentialsSavedNotice = false
-                        },
-                        label = { Text(tr(lang, "Linked Google / Email Address", "গুগল / ইমেইল অ্যাড্রেস")) },
-                        singleLine = true,
-                        modifier = Modifier.fillMaxWidth()
-                    )
-                    Spacer(modifier = Modifier.height(8.dp))
-                    OutlinedTextField(
-                        value = passwordField,
-                        onValueChange = {
-                            passwordField = it
-                            credentialsSavedNotice = false
-                        },
-                        label = { Text(tr(lang, "Account Password / Security PIN", "অ্যাকাউন্ট পাসওয়ার্ড / সিকিউরিটি পিন")) },
-                        singleLine = true,
-                        modifier = Modifier.fillMaxWidth()
-                    )
-
-                    if (credentialsSavedNotice) {
-                        Spacer(modifier = Modifier.height(6.dp))
+                    ) {
                         Text(
-                            text = tr(
-                                lang,
-                                "✓ Phone, Email & Password credentials updated and linked with Google Cloud.",
-                                "✓ মোবাইল নম্বর, ইমেইল এবং পাসওয়ার্ড গুগল ক্লাউডের সাথে সংরক্ষিত হয়েছে।"
-                            ),
-                            style = MaterialTheme.typography.labelLarge,
-                            color = MaterialTheme.colorScheme.primary
+                            text = tr(lang, "Sign Out / Switch Google Account", "সাইন আউট / অ্যাকাউন্ট পরিবর্তন"),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
                         )
-                    }
-
-                    Spacer(modifier = Modifier.height(10.dp))
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Button(
-                            onClick = {
-                                PatientLoginCredentialSession.linkedPhone = phoneField.trim()
-                                PatientLoginCredentialSession.linkedEmail = emailField.trim()
-                                PatientLoginCredentialSession.passwordMasked = "••••••••"
-                                credentialsSavedNotice = true
-                            },
-                            contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp),
-                            modifier = Modifier.weight(1.3f)
-                        ) {
-                            Text(
-                                text = tr(lang, "Save Credentials", "তথ্য সংরক্ষণ করুন"),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
-                            )
-                        }
-                        OutlinedButton(
-                            onClick = onSwitchAccountOrSignOut,
-                            contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp),
-                            modifier = Modifier.weight(1f)
-                        ) {
-                            Text(
-                                text = tr(lang, "Switch Login", "লগইন পরিবর্তন"),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
-                            )
-                        }
                     }
                 }
             }

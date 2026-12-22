@@ -92,7 +92,7 @@ abstract class FirestoreEmulatorTestBase {
         const val FIRESTORE_PORT = 8085
         const val AUTH_PORT = 9099
         const val PROJECT_ID = "demo-no-project"
-        const val DEFAULT_PASSWORD = "password123"
+        val DEFAULT_PASSWORD: String = System.getenv("FIRESTORE_TEST_PASSWORD") ?: java.util.UUID.randomUUID().toString()
         const val AUTH_TIMEOUT_MS = 5000L
     }
 }

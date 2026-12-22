@@ -1,17 +1,18 @@
-# ShebaDoc (সেবাডক) — Bangladesh Online Doctor Appointment & Telemedicine Platform (Prototype Demo)
+# ShebaDoc (সেবাডক) — Academic Telemedicine & Chamber Queue Simulation Prototype
 
-> **⚠️ PROTOTYPE / DEMO DISCLAIMER — SYNTHETIC DATA ONLY**  
-> **ShebaDoc (`সেবাডক`) is a UI/UX & architecture prototype built for demonstration and educational purposes only.**  
-> - All doctor profiles, qualifications, hospital/chamber affiliations, BMDC registration numbers, verification badges (`DEMO: VERIFIED` / `DEMO: PENDING`), patient records, phone numbers, email addresses, e-prescriptions, lab discount vouchers, medicine prices, queue serials, and bKash/Nagad `TrxID` / escrow refund flows are **100% synthetic, fictional, or simulated data**.  
-> - **No real doctors' credentials, phone numbers, or unauthorized medical profiles are used.**  
-> - Simulated badges and audit modals are **NOT connected to the official BMDC registry** and **must not be mistaken for real-world medical verification, clinical advice, prescriptions, or live financial transactions**.
+> # ⚠️ **IMPORTANT: THIS IS ONLY AN ACADEMIC / EDUCATIONAL SIMULATION PROTOTYPE. IT IS NOT A REAL MEDICAL SERVICE. NO REAL PATIENT DATA, REAL DOCTOR LICENSES, OR REAL MEDICAL ADVICE IS STORED OR USED. IT MUST NEVER BE USED FOR REAL HEALTHCARE.**
+>
+> - All doctor profiles, qualifications, hospital/chamber affiliations, license/registration IDs (`DEMO-REG-*`, `DEMO-PENDING-*`), verification badges, patient records, phone numbers, email addresses, e-prescriptions, lab discount vouchers (`DEMO-LAB20`), medicine prices, queue serials, and MFS `TrxID` / escrow refund flows are **100% synthetic, fictional, or simulated data**.
+> - **No real doctors' credentials, real patient records, real NIDs, real phone numbers, demo passwords, or hardcoded login credentials exist in this repository.**
+> - Simulated badges and audit modals are **NOT connected to any official medical registry (such as BMDC)** and **must not be mistaken for real-world medical verification, clinical advice, prescriptions, or live financial transactions**.
+> - **Deployment Notice:** Do **not** deploy publicly as a live healthcare service. Keep any public demo offline unless strictly framed and isolated as an academic UI simulation with zero real user data.
 
 > **Copyright © 2026 Md Shabbir Mia (`mdshabbirmia516@gmail.com`). All Rights Reserved.**  
 > **License:** **Proprietary & Confidential (`All Rights Reserved`)** — Exclusive rights belong solely to **Md Shabbir Mia**. Nobody else may use, copy, modify, publish, distribute, sell, or sublicense this code without explicit prior written permission. See [`LICENSE`](LICENSE).
 
 ![ShebaDoc Chamber & Telemedicine Hero](readme_images/01_shebadoc_telemedicine_hero.jpg)
 
-**ShebaDoc (`সেবাডক`)** is a bilingual (**বাংলা & English**) Android healthcare **prototype** built with **Kotlin**, **Jetpack Compose (Material 3)**, and **Firebase (Authentication + Cloud Firestore)**. Designed with a clean architectural **Monochrome (White, Black, and Gray)** high-contrast interface and Material 3 vector iconography, ShebaDoc demonstrates solutions to common pain points reported in telemedicine and hospital serial apps using synthetic sample records.
+**ShebaDoc (`সেবাডক`)** is a bilingual (**বাংলা & English**) Android **academic/educational UI simulation prototype** built with **Kotlin**, **Jetpack Compose (Material 3)**, and **Firebase (Google Sign-In Authentication + Cloud Firestore)**. Designed with a clean architectural **Monochrome (White, Black, and Gray)** high-contrast interface and Material 3 vector iconography, ShebaDoc illustrates design patterns for telemedicine and hospital serial apps using strictly synthetic sample records.
 
 ---
 
@@ -42,11 +43,9 @@ We analyzed common public user review themes reported across telemedicine platfo
 
 ## 2. Core Features Deep-Dive
 
-### A. Guest Preview Explorer + Multi-Mode Authentication
-- **Guest Mode (Browse Without Login)**: Patients can enter **Continue as Guest** right from the Sign-In screen to inspect all 7 available specialists, BMDC audit statuses (5 verified vs. 2 unverified), Smart Symptom Triage, the DGDA Generic Medicine Price Comparator, and all 6 Review-Solved patient protections—before authenticating to book or save cloud data.
-- **Phone + Password (`+880 1XXX-XXXXXX`)**: Login using a Bangladesh phone number and account password/PIN synced with Google Cloud authentication.
-- **Email + Phone + Password**: Complete multi-credential patient sign-in form with show/hide password toggle and validation.
-- **Google Sign-In (`CredentialManager` / `GetSignInWithGoogleOption`)**: One-tap cryptographic cloud authentication backed by Firebase Auth and zero-trust Firestore security rules.
+### A. Guest Preview Explorer + Google Sign-In
+- **Guest Mode (Browse Without Login)**: Users can tap **Continue as Guest** on the Sign-In screen to inspect all 7 synthetic demo profiles, simulated verification statuses (`5 DEMO: VERIFIED` vs. `2 DEMO: PENDING`), Smart Symptom Triage, the sample Generic Medicine Price Comparator, and simulated UI workflows—without entering any personal credentials.
+- **Google Sign-In (`CredentialManager` / `GetSignInWithGoogleOption`)**: Optional Firebase Authentication with Google Sign-In for testing user-scoped Firestore rules. **No demo passwords, hardcoded credentials, or "1-click sign-in" backdoors are included.**
 
 ### B. Simulated Verification Audit & Smart Symptom Triage (Synthetic Data)
 - Out of 7 **synthetic demo specialist profiles** in the catalog, **5 are marked `DEMO: VERIFIED`** (`DEMO-REG-A101` through `DEMO-REG-A107`) and **2 are marked `DEMO: PENDING` / `DEMO: UNVERIFIED`** (`DEMO-PENDING-004` and `DEMO-UNVERIFIED-006`).
@@ -60,9 +59,9 @@ We analyzed common public user review themes reported across telemedicine platfo
 - **Pre-Visit Vitals Editor**: Update Blood Pressure (`mmHg`), Temperature (`°F`), and Chief Complaints before entering the chamber or call.
 - **1-Tap Doctor No-Show Instant Refund**: Creates an immutable `RefundClaim` record with `deductionFeeBdt = 0`.
 
-### D. Digital E-Prescriptions, DGDA Generic Medicine Finder & Review Solutions (Tab 2)
-- Bilingual (`বাংলা` & `English`) E-Prescriptions with structured morning-noon-night (`১+০+১`) dosage schedules, clinical advice, recommended lab tests, and a `20% Lab Discount Coupon (SHEBA-LAB20)`.
-- **DGDA Generic Medicine Price & Alternative Brand Comparator**: Search by brand or generic name (`Esomeprazole`, `Bisoprolol`, `Amlodipine`, `Rosuvastatin`, `Naproxen`, `Bilastine`) to compare unit prices in BDT across top Bangladesh pharmaceutical manufacturers.
+### D. Sample Digital E-Prescriptions, Generic Medicine Finder & Review Solutions (Tab 2)
+- Bilingual (`বাংলা` & `English`) **sample** E-Prescriptions with structured morning-noon-night (`১+০+১`) dosage formatting examples, sample advice, and a fictional `DEMO-LAB20` coupon string (not valid for real medical use).
+- **Generic Medicine Price & Alternative Brand Comparator (Reference UI Demo)**: Illustrates searching by generic name to compare sample unit prices in BDT.
 
 ### E. Family Health Profiles & Zero-Deduction MFS Protection Hub (Tab 3)
 - Manage multiple family members (**Self, Father, Mother, Child, Spouse**) with blood group, age, and chronic conditions for 1-tap booking.

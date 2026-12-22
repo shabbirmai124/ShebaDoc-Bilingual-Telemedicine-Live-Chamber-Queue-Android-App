@@ -8,6 +8,7 @@ package com.example.ui
 
 import android.app.Activity
 import android.content.Context
+import android.content.ContextWrapper
 import android.util.Log
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
@@ -91,7 +92,6 @@ import androidx.credentials.GetCredentialRequest
 import androidx.credentials.exceptions.GetCredentialCancellationException
 import com.example.R
 import com.example.data.model.AppLanguage
-import com.example.data.model.PatientLoginCredentialSession
 import com.example.data.model.tr
 import com.google.android.libraries.identity.googleid.GetGoogleIdOption
 import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption
@@ -150,6 +150,12 @@ fun attemptAutoSignIn(
     }
 }
 
+private tailrec fun Context.findActivity(): Activity? = when (this) {
+    is Activity -> this
+    is ContextWrapper -> baseContext.findActivity()
+    else -> null
+}
+
 fun onGoogleSignInClicked(
     context: Context,
     credentialManager: CredentialManager,
@@ -158,6 +164,11 @@ fun onGoogleSignInClicked(
     scope: CoroutineScope,
     onAuthCancelled: () -> Unit = {}
 ) {
+    val activity = context.findActivity()
+    if (activity == null) {
+        onAuthError("Unable to open Google Sign-In without an Activity context.")
+        return
+    }
     val clientId = try {
         context.getString(R.string.default_web_client_id)
     } catch (e: Exception) {
@@ -170,7 +181,7 @@ fun onGoogleSignInClicked(
 
     scope.launch {
         try {
-            val result = credentialManager.getCredential(context as Activity, request)
+            val result = credentialManager.getCredential(activity, request)
             val credential = result.credential
             if (credential is CustomCredential && credential.type == TYPE_GOOGLE_ID_TOKEN_CREDENTIAL) {
                 val googleIdToken = GoogleIdTokenCredential.createFrom(credential.data).idToken
@@ -225,13 +236,6 @@ fun AuthScreen(
     var isLoading by remember { mutableStateOf(false) }
     var authError by remember { mutableStateOf<String?>(null) }
 
-    // 3 Login Modes: GOOGLE_CLOUD, PHONE_PASSWORD, EMAIL_PHONE_PASSWORD
-    var selectedLoginMode by remember { mutableStateOf("PHONE_PASSWORD") }
-    var phoneInput by remember { mutableStateOf(PatientLoginCredentialSession.linkedPhone) }
-    var emailInput by remember { mutableStateOf(PatientLoginCredentialSession.linkedEmail) }
-    var passwordInput by remember { mutableStateOf("ShebaDoc#2026") }
-    var showPassword by remember { mutableStateOf(false) }
-
     LaunchedEffect(Unit) {
         attemptAutoSignIn(
             context = context,
@@ -280,6 +284,42 @@ fun AuthScreen(
                     .padding(horizontal = 20.dp, vertical = 16.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
+            // HUGE, BOLD ACADEMIC / EDUCATIONAL SIMULATION WARNING (Top of Screen)
+            Surface(
+                shape = RoundedCornerShape(16.dp),
+                color = MaterialTheme.colorScheme.primary,
+                border = BorderStroke(2.dp, MaterialTheme.colorScheme.onPrimary),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag("auth_academic_warning_banner")
+            ) {
+                Column(
+                    modifier = Modifier.padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    Text(
+                        text = tr(
+                            lang,
+                            "⚠ IMPORTANT: ACADEMIC SIMULATION PROTOTYPE ONLY",
+                            "⚠ জরুরি সতর্কবার্তা: শুধুমাত্র শিক্ষামূলক সিমুলেশন প্রোটোটাইপ"
+                        ),
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.ExtraBold,
+                        color = MaterialTheme.colorScheme.onPrimary
+                    )
+                    Text(
+                        text = tr(
+                            lang,
+                            "THIS IS NOT A REAL MEDICAL SERVICE. NO REAL PATIENT DATA, REAL DOCTOR LICENSES, OR REAL MEDICAL ADVICE IS STORED OR USED. IT MUST NEVER BE USED FOR REAL HEALTHCARE.",
+                            "এটি কোনো বাস্তব চিকিৎসা সেবা নয়। এখানে কোনো বাস্তব রোগীর তথ্য, প্রকৃত ডাক্তারের লাইসেন্স বা আসল চিকিৎসা পরামর্শ সংরক্ষণ বা ব্যবহৃত হয় না। এটি কখনোই বাস্তব স্বাস্থ্যসেবার জন্য ব্যবহার করবেন না।"
+                        ),
+                        style = MaterialTheme.typography.bodySmall,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onPrimary
+                    )
+                }
+            }
+
             // Top Header with Language & Monochrome Theme Switcher
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -446,7 +486,7 @@ fun AuthScreen(
                 }
             }
 
-            // Prominent Prototype / Demo Disclaimer Card
+            // Explicit Synthetic Data Notice Card
             Surface(
                 shape = RoundedCornerShape(14.dp),
                 color = MaterialTheme.colorScheme.surface,
@@ -461,7 +501,7 @@ fun AuthScreen(
                 ) {
                     Icon(
                         imageVector = Icons.Default.VerifiedUser,
-                        contentDescription = "Prototype Demo Notice",
+                        contentDescription = "Academic Prototype Notice",
                         tint = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.size(18.dp)
                     )
@@ -469,8 +509,8 @@ fun AuthScreen(
                     Text(
                         text = tr(
                             lang,
-                            "PROTOTYPE / DEMO DISCLAIMER: All doctor profiles, BMDC badges, hospital names, phone numbers, e-prescriptions, and refund flows shown in this app are synthetic demo data. Simulated badges are NOT official BMDC medical verification.",
-                            "প্রোটোটাইপ / ডেমো সতর্কবার্তা: এই অ্যাপের সকল ডাক্তার প্রোফাইল, বিএমডিসি ব্যাজ, হাসপাতালের নাম, ফোন নম্বর, ই-প্রেসক্রিপশন এবং রিফান্ড ফ্লো সম্পূর্ণ নমুনা (সিনথেটিক) ডাটা। এটি অফিশিয়াল বিএমডিসি যাচাই নয়।"
+                            "SYNTHETIC DATA ONLY: All doctor profiles, BMDC badges, hospital names, e-prescriptions, and refund flows are fictional academic simulation examples — NOT real healthcare or official BMDC verification.",
+                            "শুধুমাত্র নমুনা ডাটা: এই অ্যাপের সকল ডাক্তার প্রোফাইল, বিএমডিসি ব্যাজ, হাসপাতালের নাম, ই-প্রেসক্রিপশন এবং রিফান্ড ফ্লো সম্পূর্ণ কাল্পনিক শিক্ষামূলক উদাহরণ — বাস্তব স্বাস্থ্যসেবা বা অফিশিয়াল বিএমডিসি যাচাই নয়।"
                         ),
                         style = MaterialTheme.typography.bodySmall,
                         fontWeight = FontWeight.Medium,
@@ -543,7 +583,7 @@ fun AuthScreen(
                 }
             }
 
-            // Multi-Method Login Card: Google + Phone/Password + Email/Phone/Password
+            // Authentication Card: Real Google Sign-In Only (No Hardcoded Demo Credentials)
             Card(
                 shape = RoundedCornerShape(20.dp),
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
@@ -554,180 +594,23 @@ fun AuthScreen(
                     Text(
                         text = tr(
                             lang,
-                            "Patient Sign-In & Identity Verification",
-                            "রোগী লগইন ও পরিচয় যাচাই"
+                            "Optional Google Sign-In (Sandbox Testing)",
+                            "ঐচ্ছিক গুগল সাইন-ইন (স্যান্ডবক্স টেস্টিং)"
                         ),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold
                     )
-                    Spacer(modifier = Modifier.height(8.dp))
-
-                    // Login Mode Selector Chips
-                    FlowRow(
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalArrangement = Arrangement.spacedBy(6.dp)
-                    ) {
-                        val modes = listOf(
-                            "PHONE_PASSWORD" to tr(lang, "Phone + Password", "মোবাইল + পাসওয়ার্ড"),
-                            "EMAIL_PHONE_PASSWORD" to tr(lang, "Email + Phone + Password", "ইমেইল + মোবাইল + পাসওয়ার্ড"),
-                            "GOOGLE_CLOUD" to tr(lang, "Google Instant Login", "গুগল ইনস্ট্যান্ট লগইন")
-                        )
-                        modes.forEach { (code, label) ->
-                            FilterChip(
-                                selected = selectedLoginMode == code,
-                                onClick = {
-                                    selectedLoginMode = code
-                                    authError = null
-                                },
-                                label = { Text(label) },
-                                colors = FilterChipDefaults.filterChipColors(
-                                    selectedContainerColor = MaterialTheme.colorScheme.primary,
-                                    selectedLabelColor = MaterialTheme.colorScheme.onPrimary
-                                ),
-                                modifier = Modifier.testTag("auth_mode_$code")
-                            )
-                        }
-                    }
-
-                    Spacer(modifier = Modifier.height(12.dp))
-
-                    if (selectedLoginMode == "PHONE_PASSWORD" || selectedLoginMode == "EMAIL_PHONE_PASSWORD") {
-                        if (selectedLoginMode == "EMAIL_PHONE_PASSWORD") {
-                            OutlinedTextField(
-                                value = emailInput,
-                                onValueChange = { emailInput = it },
-                                leadingIcon = { Icon(Icons.Default.Email, contentDescription = null) },
-                                label = { Text(tr(lang, "Email Address", "ইমেইল অ্যাড্রেস")) },
-                                placeholder = { Text("demo.patient@example.com") },
-                                singleLine = true,
-                                shape = RoundedCornerShape(12.dp),
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .testTag("auth_email_input")
-                            )
-                            Spacer(modifier = Modifier.height(10.dp))
-                        }
-
-                        OutlinedTextField(
-                            value = phoneInput,
-                            onValueChange = { phoneInput = it },
-                            leadingIcon = { Icon(Icons.Default.Phone, contentDescription = null) },
-                            label = {
-                                Text(
-                                    tr(
-                                        lang,
-                                        "Bangladesh Phone Number (+880)",
-                                        "বাংলাদেশ মোবাইল নম্বর (+8801XXXXXXXXX)"
-                                    )
-                                )
-                            },
-                            placeholder = { Text("+8801700000000") },
-                            singleLine = true,
-                            shape = RoundedCornerShape(12.dp),
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .testTag("auth_phone_input")
-                        )
-
-                        Spacer(modifier = Modifier.height(10.dp))
-
-                        OutlinedTextField(
-                            value = passwordInput,
-                            onValueChange = { passwordInput = it },
-                            leadingIcon = { Icon(Icons.Default.Lock, contentDescription = null) },
-                            trailingIcon = {
-                                IconButton(onClick = { showPassword = !showPassword }) {
-                                    Icon(
-                                        imageVector = if (showPassword) Icons.Default.VisibilityOff else Icons.Default.Visibility,
-                                        contentDescription = "Toggle Password Visibility"
-                                    )
-                                }
-                            },
-                            visualTransformation = if (showPassword) VisualTransformation.None else PasswordVisualTransformation(),
-                            label = { Text(tr(lang, "Account Password / PIN", "অ্যাকাউন্ট পাসওয়ার্ড / পিন")) },
-                            singleLine = true,
-                            shape = RoundedCornerShape(12.dp),
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .testTag("auth_password_input")
-                        )
-
-                        Spacer(modifier = Modifier.height(12.dp))
-
-                        Button(
-                            onClick = {
-                                val trimmedPhone = phoneInput.trim()
-                                val trimmedEmail = emailInput.trim()
-                                val trimmedPass = passwordInput.trim()
-                                if (trimmedPhone.length < 10) {
-                                    authError = tr(
-                                        lang,
-                                        "Please enter a valid Bangladesh phone number (+8801XXXXXXXXX).",
-                                        "অনুগ্রহ করে সঠিক বাংলাদেশ মোবাইল নম্বর দিন (+8801XXXXXXXXX)।"
-                                    )
-                                    return@Button
-                                }
-                                if (selectedLoginMode == "EMAIL_PHONE_PASSWORD" && !trimmedEmail.contains("@")) {
-                                    authError = tr(
-                                        lang,
-                                        "Please enter a valid email address.",
-                                        "অনুগ্রহ করে সঠিক ইমেইল অ্যাড্রেস দিন।"
-                                    )
-                                    return@Button
-                                }
-                                if (trimmedPass.length < 4) {
-                                    authError = tr(
-                                        lang,
-                                        "Password must be at least 4 characters.",
-                                        "পাসওয়ার্ড অন্তত ৪ অক্ষরের হতে হবে।"
-                                    )
-                                    return@Button
-                                }
-                                PatientLoginCredentialSession.loginMethod = selectedLoginMode
-                                PatientLoginCredentialSession.linkedPhone = trimmedPhone
-                                if (trimmedEmail.isNotBlank()) {
-                                    PatientLoginCredentialSession.linkedEmail = trimmedEmail
-                                }
-                                PatientLoginCredentialSession.passwordMasked = "•".repeat(trimmedPass.length.coerceIn(6, 12))
-                                launchGoogleCloudAuth()
-                            },
-                            enabled = !isLoading,
-                            shape = RoundedCornerShape(14.dp),
-                            colors = ButtonDefaults.buttonColors(
-                                containerColor = MaterialTheme.colorScheme.primary,
-                                contentColor = MaterialTheme.colorScheme.onPrimary
-                            ),
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(54.dp)
-                                .testTag("phone_email_password_login_button")
-                        ) {
-                            Text(
-                                text = if (selectedLoginMode == "PHONE_PASSWORD") {
-                                    tr(
-                                        lang,
-                                        "Login with Phone & Password",
-                                        "মোবাইল ও পাসওয়ার্ড দিয়ে প্রবেশ করুন"
-                                    )
-                                } else {
-                                    tr(
-                                        lang,
-                                        "Login with Email, Phone & Password",
-                                        "ইমেইল, মোবাইল ও পাসওয়ার্ড দিয়ে প্রবেশ করুন"
-                                    )
-                                },
-                                style = MaterialTheme.typography.titleSmall,
-                                fontWeight = FontWeight.Bold,
-                                textAlign = TextAlign.Center,
-                                maxLines = 2,
-                                overflow = TextOverflow.Ellipsis
-                            )
-                        }
-
-                        Spacer(modifier = Modifier.height(12.dp))
-                        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-                        Spacer(modifier = Modifier.height(12.dp))
-                    }
+                    Spacer(modifier = Modifier.height(6.dp))
+                    Text(
+                        text = tr(
+                            lang,
+                            "No demo passwords or hardcoded login credentials are included in this repository. Use Google Sign-In to test user-scoped simulation records, or continue as Guest above.",
+                            "এই প্রজেক্টে কোনো ডেমো পাসওয়ার্ড বা হার্ডকোডেড লগইন তথ্য রাখা হয়নি। স্যান্ডবক্স টেস্টিংয়ের জন্য গুগল দিয়ে সাইন-ইন করুন অথবা উপরের গেস্ট প্রিভিউ ব্যবহার করুন।"
+                        ),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Spacer(modifier = Modifier.height(14.dp))
 
                     if (authError != null) {
                         Surface(
@@ -747,12 +630,8 @@ fun AuthScreen(
                         }
                     }
 
-                    // Prominent Google Sign-In Button (Always Visible)
                     OutlinedButton(
-                        onClick = {
-                            PatientLoginCredentialSession.loginMethod = "GOOGLE_CLOUD"
-                            launchGoogleCloudAuth()
-                        },
+                        onClick = launchGoogleCloudAuth,
                         enabled = !isLoading,
                         shape = RoundedCornerShape(14.dp),
                         border = BorderStroke(1.5.dp, MaterialTheme.colorScheme.primary),
@@ -770,7 +649,7 @@ fun AuthScreen(
                         } else {
                             Icon(
                                 imageVector = Icons.Default.AccountCircle,
-                                contentDescription = "Google Sign In",
+                                contentDescription = "Sign in with Google",
                                 modifier = Modifier.size(20.dp)
                             )
                             Spacer(modifier = Modifier.width(8.dp))
