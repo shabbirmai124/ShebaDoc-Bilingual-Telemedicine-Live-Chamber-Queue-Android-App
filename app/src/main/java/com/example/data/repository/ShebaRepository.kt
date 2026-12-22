@@ -349,7 +349,7 @@ class ShebaRepository(private val db: FirebaseFirestore) {
                 "doctorNameBn" to appointment.doctorNameBn,
                 "specialtyEn" to appointment.specialtyEn,
                 "specialtyBn" to appointment.specialtyBn,
-                "bmdcRegNo" to bmdcRegNo.ifBlank { "BMDC-A-28491" },
+                "bmdcRegNo" to bmdcRegNo.ifBlank { "DEMO-REG-A101" },
                 "patientName" to appointment.patientName,
                 "patientAge" to patientAge.coerceIn(1, 120),
                 "diagnosisEn" to diagnosisEn.trim().take(300),
@@ -360,7 +360,7 @@ class ShebaRepository(private val db: FirebaseFirestore) {
                 "adviceBn" to adviceBn.trim().take(800),
                 "recommendedTests" to recommendedTests.trim().take(500),
                 "followUpDays" to followUpDays.coerceIn(0, 365),
-                "discountCouponCode" to "SHEBA-LAB20",
+                "discountCouponCode" to "DEMO-LAB20",
                 "createdAt" to FieldValue.serverTimestamp(),
                 "updatedAt" to FieldValue.serverTimestamp()
             )

@@ -1,11 +1,17 @@
-# ShebaDoc (সেবাডক) — Bangladesh Online Doctor Appointment & Telemedicine Platform
+# ShebaDoc (সেবাডক) — Bangladesh Online Doctor Appointment & Telemedicine Platform (Prototype Demo)
+
+> **⚠️ PROTOTYPE / DEMO DISCLAIMER — SYNTHETIC DATA ONLY**  
+> **ShebaDoc (`সেবাডক`) is a UI/UX & architecture prototype built for demonstration and educational purposes only.**  
+> - All doctor profiles, qualifications, hospital/chamber affiliations, BMDC registration numbers, verification badges (`DEMO: VERIFIED` / `DEMO: PENDING`), patient records, phone numbers, email addresses, e-prescriptions, lab discount vouchers, medicine prices, queue serials, and bKash/Nagad `TrxID` / escrow refund flows are **100% synthetic, fictional, or simulated data**.  
+> - **No real doctors' credentials, phone numbers, or unauthorized medical profiles are used.**  
+> - Simulated badges and audit modals are **NOT connected to the official BMDC registry** and **must not be mistaken for real-world medical verification, clinical advice, prescriptions, or live financial transactions**.
 
 > **Copyright © 2026 Md Shabbir Mia (`mdshabbirmia516@gmail.com`). All Rights Reserved.**  
 > **License:** **Proprietary & Confidential (`All Rights Reserved`)** — Exclusive rights belong solely to **Md Shabbir Mia**. Nobody else may use, copy, modify, publish, distribute, sell, or sublicense this code without explicit prior written permission. See [`LICENSE`](LICENSE).
 
 ![ShebaDoc Chamber & Telemedicine Hero](readme_images/01_shebadoc_telemedicine_hero.jpg)
 
-**ShebaDoc (`সেবাডক`)** is a production-grade, bilingual (**বাংলা & English**) Android healthcare application built with **Kotlin**, **Jetpack Compose (Material 3)**, and **Firebase (Authentication + Cloud Firestore)**. Designed with a clean architectural **Monochrome (White, Black, and Gray)** high-contrast interface and Material 3 vector iconography, ShebaDoc directly solves the most critical real-world failures reported by patients across Bangladesh telemedicine and hospital serial apps.
+**ShebaDoc (`সেবাডক`)** is a bilingual (**বাংলা & English**) Android healthcare **prototype** built with **Kotlin**, **Jetpack Compose (Material 3)**, and **Firebase (Authentication + Cloud Firestore)**. Designed with a clean architectural **Monochrome (White, Black, and Gray)** high-contrast interface and Material 3 vector iconography, ShebaDoc demonstrates solutions to common pain points reported in telemedicine and hospital serial apps using synthetic sample records.
 
 ---
 
@@ -14,23 +20,23 @@
 | Visual | Purpose |
 |---|---|
 | ![ShebaDoc Monochrome Brand Icon](readme_images/02_shebadoc_monochrome_brand_icon.jpg) | **Monochrome App Brand Identity (`সেবাডক`)** |
-| ![Specialist Clinical Credential Profile](readme_images/06_specialist_doctor_credential_profile.jpg) | **Verified Specialist Registry & BMDC Audit Modal** |
+| ![Specialist Clinical Credential Profile](readme_images/06_specialist_doctor_credential_profile.jpg) | **Simulated Specialist Registry & Demo Audit Modal (Synthetic Data)** |
 | ![Monochrome Clinical Workflow Architecture](readme_images/13_monochrome_clinical_workflow_architecture.jpg) | **End-to-End Clinical & Escrow Workflow** |
 
 ---
 
 ## 1. Online User Review Analysis & Engineered Solutions
 
-We analyzed user reviews and patient complaints across major Bangladesh healthcare platforms (**DocTime**, **Daktarbhai**, **Sebaghar**, **Zaynax Health**, and hospital chamber portals like Square, Evercare, Popular, Ibn Sina, and Labaid). Below is every major pain point discovered and how **ShebaDoc** solves it:
+We analyzed common public user review themes reported across telemedicine platforms and hospital chamber portals. Below are the modeled pain points and how the **ShebaDoc prototype** demonstrates solutions (with simulated workflows and synthetic records):
 
-| # | Real Problem Reported by Patients in Bangladesh | Root Cause in Legacy Apps | How ShebaDoc Solves It |
+| # | Common Problem Reported by Patients | Root Cause in Legacy Apps | How ShebaDoc Prototype Demonstrates a Fix |
 |---|---|---|---|
-| **1** | **Doctor No-Show After Payment & 7–14 Day Refund Delays** | Patients pay via bKash/Nagad in advance, the doctor does not join the video call or cancels chamber, and patients wait 5–14 working days for a refund—often losing 20–50 BDT in gateway/cash-out deductions. | **1-Tap Instant 0-BDT Deduction Escrow Refund**: Consultation fees are held in escrow until the visit completes. If a doctor is delayed in Emergency OT or misses the slot, patients can tap **"Doctor No-Show / Delayed → 100% Refund"** in the Live Queue tab to receive an immediate full refund with **৳0 deduction** (enforced at the Firestore Security Rules level via `deductionFeeBdt == 0`). |
-| **2** | **bKash / Nagad Money Deducted on Network Timeout Without Serial** | Mobile data drops during MFS checkout; money is deducted from the patient's bKash/Nagad wallet, but the app shows no appointment serial. | **Self-Service Stuck TrxID Recovery Engine**: Patients can enter their bKash/Nagad `TrxID` in the **Stuck TrxID Recovery** modal to immediately verify and restore their serial or claim an instant 100% wallet refund without calling a helpline. |
-| **3** | **3–4 Hours Blind Waiting in Crowded Hospital Chambers** | Patients book a "6:00 PM" appointment at Popular, Ibn Sina, or Labaid, arrive on time, and discover the doctor is in Emergency OT or running 25 serials behind. | **Live Chamber Serial & OT Status Tracker**: Real-time token tracking displays the **Current Running Serial** (e.g., `#11`), **Your Serial** (`#15`), **Live Chamber Status** (`IN_CHAMBER`, `ON_TIME`, `DELAYED_20M`, `IN_OT`), and dynamic **Estimated Wait Time (Minutes)**. |
-| **4** | **2-Minute Rushed Calls & Video Drops on Weak 3G / Rural Data** | Video consultations freeze on weak mobile data outside Dhaka or inside thick hospital buildings, or doctors end the call in 90 seconds without listening. | **10-Minute SLA Consultation Room & 32kbps Rural Audio Fallback**: Built-in **10:00 Guaranteed SLA Timer** plus 1-tap live switching between **HD Video**, **32kbps Low-Data Rural Audio**, and **In-Chamber Token** mode without losing the active session. |
-| **5** | **Expensive Prescribed Medicine Brands & Unreadable Handwritten Rx** | Doctors prescribe expensive brands or out-of-stock medicines, and patients cannot read handwritten Latin abbreviations (`1+0+1`, `BD`, `PC`). | **DGDA Generic Medicine Price Comparator & Bilingual Digital E-Prescription**: Every consultation generates a clear **Bangla + English Digital E-Prescription** (`১+০+১ খাবার পর`), paired with a **DGDA Generic Medicine Comparator** showing exact generic names and unit prices across **Square, Incepta, Beximco, Renata, and Healthcare**. |
-| **6** | **BMDC Verification Transparency & Unverified Practitioners** | Patients cannot distinguish between fully verified BMDC specialists and unverified/pending profiles, and get charged a full new-visit fee just to show lab reports within 7 days. | **Realistic BMDC Verification Audit + Safety Guard**: Doctors display transparent BMDC verification states (**5 BMDC Verified** vs. **2 Unverified / Pending Audit Warning** with an informed consent guard in booking and a **"BMDC Verified Only"** filter), plus **50% Follow-Up / Report-Show Fee Lock** and **20% Diagnostic Lab Voucher (`SHEBA-LAB20`)**. |
+| **1** | **Doctor No-Show After Payment & 7–14 Day Refund Delays** | Patients pay via bKash/Nagad in advance, the doctor does not join the video call or cancels chamber, and patients wait 5–14 working days for a refund—often losing 20–50 BDT in gateway/cash-out deductions. | **Simulated 1-Tap Instant 0-BDT Deduction Escrow Refund**: Demonstrates an escrow refund workflow in Firestore. Patients can tap **"Doctor No-Show / Delayed → 100% Refund"** in the Live Queue tab to record a simulated full refund with **৳0 deduction** (enforced at the Firestore Security Rules level via `deductionFeeBdt == 0`). |
+| **2** | **bKash / Nagad Money Deducted on Network Timeout Without Serial** | Mobile data drops during MFS checkout; money is deducted from the patient's bKash/Nagad wallet, but the app shows no appointment serial. | **Simulated Stuck TrxID Recovery Engine**: Demonstrates entering a sample `TrxID` in the **Stuck TrxID Recovery** modal to record a simulated verification/refund claim in Firestore (no real MFS gateway connected). |
+| **3** | **3–4 Hours Blind Waiting in Crowded Hospital Chambers** | Patients book a "6:00 PM" appointment at a busy clinic or hospital, arrive on time, and discover the doctor is in Emergency OT or running 25 serials behind. | **Live Chamber Serial & OT Status Tracker (Demo)**: Real-time token tracking displays simulated **Current Running Serial** (e.g., `#11`), **Your Serial** (`#15`), **Chamber Status** (`IN_CHAMBER`, `ON_TIME`, `DELAYED_20M`, `IN_OT`), and dynamic **Estimated Wait Time (Minutes)**. |
+| **4** | **2-Minute Rushed Calls & Video Drops on Weak 3G / Rural Data** | Video consultations freeze on weak mobile data outside Dhaka or inside thick hospital buildings, or doctors end the call in 90 seconds without listening. | **10-Minute SLA Consultation Room & 32kbps Audio Fallback (UI Prototype)**: Built-in **10:00 SLA Timer** plus 1-tap simulated switching between **HD Video**, **32kbps Low-Data Audio**, and **In-Chamber Token** mode. |
+| **5** | **Expensive Prescribed Medicine Brands & Unreadable Handwritten Rx** | Doctors prescribe expensive brands or out-of-stock medicines, and patients cannot read handwritten Latin abbreviations (`1+0+1`, `BD`, `PC`). | **Generic Medicine Price Comparator & Sample Bilingual Digital Rx**: Generates a **sample** **Bangla + English Digital E-Prescription** (`১+০+১ খাবার পর`) paired with a synthetic/reference generic price comparator table for UI demonstration (not medical advice). |
+| **6** | **Verification Transparency & Pending Profiles** | Patients cannot distinguish between verified and pending/unverified practitioner profiles, and get charged a full new-visit fee just to show lab reports within 7 days. | **Simulated Verification Audit UI + Safety Guard**: Synthetic demo profiles show clearly labeled simulated states (**5 `DEMO: VERIFIED`** vs. **2 `DEMO: PENDING`**, using fictional IDs such as `DEMO-REG-A101` and `DEMO-PENDING-004`) with an informed acknowledgment checkbox in booking, plus a **50% Follow-Up Fee Lock** and **sample coupon (`DEMO-LAB20`)**. |
 
 ---
 
@@ -42,10 +48,10 @@ We analyzed user reviews and patient complaints across major Bangladesh healthca
 - **Email + Phone + Password**: Complete multi-credential patient sign-in form with show/hide password toggle and validation.
 - **Google Sign-In (`CredentialManager` / `GetSignInWithGoogleOption`)**: One-tap cryptographic cloud authentication backed by Firebase Auth and zero-trust Firestore security rules.
 
-### B. Realistic BMDC Registry Audit & Smart Symptom Triage
-- Out of 7 specialists in the catalog, **5 doctors are BMDC Verified** and **2 doctors are flagged as Unverified / Pending Audit** (`BMDC-PENDING-51208` and `BMDC-UNVERIFIED-39812`).
-- Includes a **BMDC Verified Only / Unverified Audit** filter bar, interactive certificate inspection modal, and an informed consent checkbox inside the booking dialog before anyone can confirm an unverified practitioner.
-- **Smart Symptom Triage** matches urgent symptoms (Chest Pain, High Fever/Dengue, Pregnancy Care, Pediatric Cough, Migraine, Joint Pain) directly to specialists.
+### B. Simulated Verification Audit & Smart Symptom Triage (Synthetic Data)
+- Out of 7 **synthetic demo specialist profiles** in the catalog, **5 are marked `DEMO: VERIFIED`** (`DEMO-REG-A101` through `DEMO-REG-A107`) and **2 are marked `DEMO: PENDING` / `DEMO: UNVERIFIED`** (`DEMO-PENDING-004` and `DEMO-UNVERIFIED-006`).
+- Includes a **Simulated Verified Only / Pending Audit** filter bar, interactive **Demo Audit Modal** with prominent prototype disclaimers, and an acknowledgment checkbox inside the booking dialog. No real BMDC API or real practitioner data is used.
+- **Smart Symptom Triage** matches sample symptoms (Chest Pain, High Fever, Pregnancy Care, Pediatric Cough, Migraine, Joint Pain) directly to synthetic specialist entries for UI demonstration.
 
 ### C. Live Chamber Queue & 10-Min Consultation SLA Room (Tab 1)
 - Real-time Firestore listener on `/users/{userId}/appointments/{appointmentId}`.

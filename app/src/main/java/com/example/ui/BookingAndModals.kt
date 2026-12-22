@@ -100,7 +100,7 @@ fun BookAppointmentDialog(
     ) -> Unit
 ) {
     var patientName by remember {
-        mutableStateOf(familyMembers.firstOrNull()?.fullName ?: "Md. Rahim Uddin")
+        mutableStateOf(familyMembers.firstOrNull()?.fullName ?: "Demo Patient")
     }
     var patientRelation by remember {
         mutableStateOf(familyMembers.firstOrNull()?.relationEn ?: "Self")
@@ -179,6 +179,26 @@ fun BookAppointmentDialog(
                             tint = MaterialTheme.colorScheme.onSurface
                         )
                     }
+                }
+
+                Spacer(modifier = Modifier.height(10.dp))
+
+                Surface(
+                    shape = RoundedCornerShape(10.dp),
+                    color = MaterialTheme.colorScheme.surfaceVariant,
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text(
+                        text = tr(
+                            lang,
+                            "PROTOTYPE DEMO: Synthetic doctor profile & simulated payment TrxID. This does not book a real appointment.",
+                            "প্রোটোটাইপ ডেমো: সিনথেটিক ডাক্তার প্রোফাইল ও নমুনা TrxID। এটি কোনো বাস্তব অ্যাপয়েন্টমেন্ট নয়।"
+                        ),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        modifier = Modifier.padding(10.dp)
+                    )
                 }
 
                 Spacer(modifier = Modifier.height(10.dp))
@@ -476,8 +496,8 @@ fun BookAppointmentDialog(
                             Text(
                                 text = tr(
                                     lang,
-                                    "⚠ BMDC Verification Pending / Flagged",
-                                    "⚠ বিএমডিসি সনদ এখনও যাচাই প্রক্রিয়াধীন"
+                                    "⚠ Simulated Pending Status (Demo Only)",
+                                    "⚠ সিমুলেটেড পেন্ডিং স্ট্যাটাস (শুধু ডেমো)"
                                 ),
                                 style = MaterialTheme.typography.titleSmall,
                                 fontWeight = FontWeight.Bold,
@@ -486,8 +506,8 @@ fun BookAppointmentDialog(
                             Text(
                                 text = tr(
                                     lang,
-                                    "${doctor.bmdcWarningNoteEn} Tap to acknowledge before booking.",
-                                    "${doctor.bmdcWarningNoteBn} জেনে-বুঝে বুকিং করতে টিক দিন।"
+                                    "${doctor.bmdcWarningNoteEn} Tap to acknowledge this demo warning.",
+                                    "${doctor.bmdcWarningNoteBn} ডেমো সতর্কতাটি স্বীকার করতে টিক দিন।"
                                 ),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -651,7 +671,27 @@ fun LiveConsultationRoomModal(
                     }
                 }
 
-                Spacer(modifier = Modifier.height(12.dp))
+                Spacer(modifier = Modifier.height(10.dp))
+
+                Surface(
+                    shape = RoundedCornerShape(10.dp),
+                    color = MaterialTheme.colorScheme.surfaceVariant,
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text(
+                        text = tr(
+                            lang,
+                            "PROTOTYPE SIMULATION: Timer and audio/video modes are UI demonstrations — no live medical call is active.",
+                            "প্রোটোটাইপ সিমুলেশন: টাইমার ও অডিও/ভিডিও মোড শুধুই UI ডেমো — কোনো বাস্তব কল চালু নেই।"
+                        ),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        modifier = Modifier.padding(10.dp)
+                    )
+                }
+
+                Spacer(modifier = Modifier.height(10.dp))
 
                 // Monochrome Video/Audio Stage
                 Surface(
@@ -858,8 +898,8 @@ fun StuckTrxIdRecoveryModal(
                 Text(
                     text = tr(
                         lang,
-                        "Solves Play Store Complaint #2: Instant 100% wallet reversal (৳0 fee deducted) when mobile data drops during MFS payment.",
-                        "প্লে-স্টোরের প্রধান অভিযোগের সমাধান: পেমেন্ট করার সময় নেটওয়ার্ক কেটে গিয়ে টাকা আটকে গেলে তাৎক্ষণিক ১০০% রিফান্ড (৳০ চার্জ কর্তন)।"
+                        "PROTOTYPE DEMO: Simulates instant 100% wallet reversal (৳0 fee deducted) inside Firestore. No real bKash/Nagad gateway is connected.",
+                        "প্রোটোটাইপ ডেমো: এটি ফায়ারস্টোরে একটি সিমুলেটেড ১০০% রিফান্ড রেকর্ড তৈরি করে। কোনো বাস্তব বিকাশ/নগদ গেটওয়ে যুক্ত নয়।"
                     ),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -976,21 +1016,45 @@ fun BmdcVerifyModal(
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
                             text = if (doctor.isBmdcVerified) {
-                                tr(lang, "BMDC Official Verified Record", "বিএমডিসি অফিশিয়াল যাচাইকৃত সনদ")
+                                tr(lang, "Simulated Verification Record (Demo)", "সিমুলেটেড ভেরিফিকেশন রেকর্ড (ডেমো)")
                             } else {
-                                tr(lang, "BMDC Unverified / Pending Audit Warning", "বিএমডিসি অযাচাইকৃত / পেন্ডিং সতর্কবার্তা")
+                                tr(lang, "Simulated Pending Audit Warning (Demo)", "সিমুলেটেড পেন্ডিং অডিট সতর্কতা (ডেমো)")
                             },
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold
                         )
                         Text(
-                            text = doctor.bmdcRegNo,
+                            text = "${doctor.bmdcRegNo} • ${tr(lang, "SYNTHETIC ID", "নমুনা আইডি")}",
                             style = MaterialTheme.typography.labelLarge,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
                 }
                 Spacer(modifier = Modifier.height(12.dp))
+
+                // Mandatory Prototype / Demo Disclaimer Box
+                Surface(
+                    shape = RoundedCornerShape(12.dp),
+                    color = MaterialTheme.colorScheme.surfaceVariant,
+                    border = BorderStroke(1.5.dp, MaterialTheme.colorScheme.primary),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("bmdc_modal_prototype_disclaimer")
+                ) {
+                    Text(
+                        text = tr(
+                            lang,
+                            "PROTOTYPE / DEMO ONLY: This screen uses synthetic sample data for UI demonstration. It is NOT connected to the official BMDC registry and does NOT verify any real doctor.",
+                            "প্রোটোটাইপ / ডেমো সতর্কবার্তা: এটি শুধুমাত্র UI ডেমোর জন্য সিনথেটিক নমুনা ডাটা। এটি অফিশিয়াল বিএমডিসি রেজিস্ট্রির সাথে যুক্ত নয় এবং কোনো বাস্তব চিকিৎসককে যাচাই করে না।"
+                        ),
+                        style = MaterialTheme.typography.bodySmall,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        modifier = Modifier.padding(12.dp)
+                    )
+                }
+
+                Spacer(modifier = Modifier.height(10.dp))
 
                 Surface(
                     shape = RoundedCornerShape(12.dp),
@@ -1012,27 +1076,27 @@ fun BmdcVerifyModal(
                 Spacer(modifier = Modifier.height(12.dp))
 
                 InfoRowMono(
-                    label = tr(lang, "Practitioner Name", "চিকিৎসকের নাম"),
+                    label = tr(lang, "Synthetic Practitioner Name (Demo)", "কাল্পনিক চিকিৎসকের নাম (ডেমো)"),
                     value = tr(lang, doctor.nameEn, doctor.nameBn)
                 )
                 InfoRowMono(
-                    label = tr(lang, "Reported Qualifications", "উল্লেখিত ডিগ্রিসমূহ"),
+                    label = tr(lang, "Sample Qualifications (Demo)", "নমুনা ডিগ্রিসমূহ (ডেমো)"),
                     value = tr(lang, doctor.degreesEn, doctor.degreesBn)
                 )
                 InfoRowMono(
-                    label = tr(lang, "BMDC Registration Year", "বিএমডিসি নিবন্ধন সাল"),
-                    value = "${doctor.bmdcVerifiedYear.formatForLang(lang)} (${doctor.experienceYears.formatForLang(lang)} yrs exp)"
+                    label = tr(lang, "Sample Registration Year (Demo)", "নমুনা নিবন্ধন সাল (ডেমো)"),
+                    value = "${doctor.bmdcVerifiedYear.formatForLang(lang)} (${doctor.experienceYears.formatForLang(lang)} yrs sample exp)"
                 )
                 InfoRowMono(
-                    label = tr(lang, "Primary Hospital / Chamber", "প্রধান চেম্বার ও হাসপাতাল"),
+                    label = tr(lang, "Sample Hospital / Chamber (Demo)", "নমুনা চেম্বার ও হাসপাতাল (ডেমো)"),
                     value = "${tr(lang, doctor.hospitalEn, doctor.hospitalBn)} — ${tr(lang, doctor.chamberRoomEn, doctor.chamberRoomBn)}"
                 )
                 InfoRowMono(
-                    label = tr(lang, "Registry Standing", "রেজিস্ট্রেশন স্ট্যাটাস"),
+                    label = tr(lang, "Simulated Registry Standing", "সিমুলেটেড রেজিস্ট্রেশন স্ট্যাটাস"),
                     value = if (doctor.isBmdcVerified) {
-                        tr(lang, "ACTIVE • VERIFIED BY SHEBADOC AUDIT", "সক্রিয় • সেবাডক কর্তৃক শতভাগ যাচাইকৃত")
+                        tr(lang, "SIMULATED: VERIFIED (DEMO DATA — NOT OFFICIAL BMDC)", "সিমুলেটেড: ভেরিফাইড (ডেমো ডাটা — অফিশিয়াল বিএমডিসি নয়)")
                     } else {
-                        tr(lang, "UNVERIFIED / PENDING CERTIFICATE AUDIT — CAUTION", "অযাচাইকৃত / সনদ যাচাই প্রক্রিয়াধীন — সতর্কতা")
+                        tr(lang, "SIMULATED: PENDING / UNVERIFIED (DEMO DATA ONLY)", "সিমুলেটেড: পেন্ডিং / অযাচাইকৃত (শুধুই ডেমো ডাটা)")
                     }
                 )
 
@@ -1041,7 +1105,7 @@ fun BmdcVerifyModal(
                     onClick = onDismiss,
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Text(tr(lang, "Close Registry Audit", "বন্ধ করুন"))
+                    Text(tr(lang, "Close Demo Audit", "বন্ধ করুন"))
                 }
             }
         }
@@ -1089,7 +1153,7 @@ fun PrescriptionDetailModal(
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                         Text(
-                            text = "BMDC Reg: ${rx.bmdcRegNo}",
+                            text = "Demo Reg ID: ${rx.bmdcRegNo} (Synthetic)",
                             style = MaterialTheme.typography.labelLarge,
                             color = MaterialTheme.colorScheme.onSurface
                         )
@@ -1107,7 +1171,25 @@ fun PrescriptionDetailModal(
                     }
                 }
 
-                Spacer(modifier = Modifier.height(12.dp))
+                Spacer(modifier = Modifier.height(10.dp))
+                Surface(
+                    shape = RoundedCornerShape(10.dp),
+                    color = MaterialTheme.colorScheme.surfaceVariant,
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text(
+                        text = tr(
+                            lang,
+                            "SAMPLE E-PRESCRIPTION (DEMO ONLY): Synthetic content for UI demonstration. Not real medical advice or a valid prescription.",
+                            "নমুনা ই-প্রেসক্রিপশন (শুধু ডেমো): UI প্রদর্শনের জন্য সিনথেটিক ডাটা। এটি কোনো বাস্তব প্রেসক্রিপশন বা চিকিৎসা পরামর্শ নয়।"
+                        ),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        modifier = Modifier.padding(10.dp)
+                    )
+                }
+                Spacer(modifier = Modifier.height(10.dp))
                 HorizontalDivider(color = MaterialTheme.colorScheme.outline)
                 Spacer(modifier = Modifier.height(12.dp))
 
@@ -1214,8 +1296,8 @@ fun PrescriptionDetailModal(
                             Text(
                                 text = tr(
                                     lang,
-                                    "Valid at Popular, Ibn Sina, Square & Labaid Diagnostics",
-                                    "পপুলার, ইবনে সিনা, স্কয়ার ও ল্যাবএইড ডায়াগনস্টিকে প্রযোজ্য"
+                                    "Sample Demo Diagnostic Labs (Prototype Only)",
+                                    "নমুনা ডেমো ডায়াগনস্টিক ল্যাব (শুধুই প্রোটোটাইপ)"
                                 ),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.85f)
@@ -1271,7 +1353,7 @@ fun AddFamilyMemberModal(
     val bloodGroups = listOf("O+", "A+", "B+", "AB+", "O-", "B-")
     var selectedBlood by remember { mutableStateOf("B+") }
     var chronicConditions by remember { mutableStateOf("Hypertension, Diabetes") }
-    var phone by remember { mutableStateOf("+8801711000000") }
+    var phone by remember { mutableStateOf("+8801700000000") }
 
     Dialog(onDismissRequest = onDismiss) {
         Surface(

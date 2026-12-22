@@ -220,8 +220,8 @@ fun ShebaMainScreen(
                             Text(
                                 text = tr(
                                     lang,
-                                    "100% Escrow Protected • BD Health",
-                                    "১০০% রিফান্ড গ্যারান্টি • সেবাডক"
+                                    "Prototype Demo • Synthetic Health Data",
+                                    "প্রোটোটাইপ ডেমো • নমুনা স্বাস্থ্য ডাটা"
                                 ),
                                 style = MaterialTheme.typography.labelMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -701,6 +701,41 @@ private fun DoctorsAndTriageTab(
             }
         }
 
+        // Prominent Prototype / Demo Verification Disclaimer
+        item {
+            Surface(
+                shape = RoundedCornerShape(14.dp),
+                color = MaterialTheme.colorScheme.surface,
+                border = BorderStroke(1.5.dp, MaterialTheme.colorScheme.primary),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag("doctors_prototype_disclaimer_banner")
+            ) {
+                Row(
+                    modifier = Modifier.padding(12.dp),
+                    verticalAlignment = Alignment.Top
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Security,
+                        contentDescription = "Prototype Disclaimer",
+                        tint = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.size(18.dp)
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text(
+                        text = tr(
+                            lang,
+                            "PROTOTYPE / DEMO DATA: All doctor profiles, hospitals, fees, serial queues, and verification badges below are synthetic examples — NOT official BMDC records or real medical profiles.",
+                            "প্রোটোটাইপ / ডেমো ডাটা: নিচের সকল ডাক্তার প্রোফাইল, হাসপাতাল, ফি, সিরিয়াল এবং ভেরিফিকেশন ব্যাজ সম্পূর্ণ নমুনা (সিনথেটিক) উদাহরণ — অফিশিয়াল বিএমডিসি বা বাস্তব প্রোফাইল নয়।"
+                        ),
+                        style = MaterialTheme.typography.bodySmall,
+                        fontWeight = FontWeight.Medium,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                }
+            }
+        }
+
         // Editorial Monochrome Hero Banner + Play Store Review Protection Bar
         item {
             Card(
@@ -991,8 +1026,8 @@ private fun DoctorsAndTriageTab(
                         Text(
                             tr(
                                 lang,
-                                "Search doctor, hospital (Square, Popular, Labaid) or symptom...",
-                                "ডাক্তার, হাসপাতাল (স্কয়ার, পপুলার, ল্যাবএইড) বা লক্ষণ খুঁজুন..."
+                                "Search demo doctor, clinic (Demo Hospital, Sample Clinic) or symptom...",
+                                "ডেমো ডাক্তার, ক্লিনিক (ডেমো হাসপাতাল, স্যাম্পল ক্লিনিক) বা লক্ষণ খুঁজুন..."
                             )
                         )
                     },
@@ -1003,15 +1038,15 @@ private fun DoctorsAndTriageTab(
                         .testTag("doctor_search_input")
                 )
 
-                // BMDC Verification Transparency Filter (5 Verified vs 2 Unverified Flagged)
+                // Simulated Verification Transparency Filter (5 Simulated Verified vs 2 Simulated Pending)
                 Row(
                     modifier = Modifier.horizontalScroll(rememberScrollState()),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     val bmdcOptions = listOf(
-                        "ALL" to tr(lang, "All Registry Status (7)", "সব ডাক্তার (৭)"),
-                        "VERIFIED_ONLY" to tr(lang, "BMDC Verified Only (5)", "শুধু বিএমডিসি ভেরিফাইড (৫)"),
-                        "UNVERIFIED_FLAGGED" to tr(lang, "Unverified / Pending Audit (2)", "আনভেরিফাইড / পেন্ডিং (২)")
+                        "ALL" to tr(lang, "All Demo Profiles (7)", "সব ডেমো প্রোফাইল (৭)"),
+                        "VERIFIED_ONLY" to tr(lang, "Simulated Verified (5)", "সিমুলেটেড ভেরিফাইড (৫)"),
+                        "UNVERIFIED_FLAGGED" to tr(lang, "Simulated Pending (2)", "সিমুলেটেড পেন্ডিং (২)")
                     )
                     bmdcOptions.forEach { (code, label) ->
                         FilterChip(
@@ -1138,9 +1173,9 @@ private fun DoctorSpecialistCard(
                         Spacer(modifier = Modifier.width(5.dp))
                         Text(
                             text = if (doctor.isBmdcVerified) {
-                                "${doctor.bmdcRegNo} • ${tr(lang, "BMDC VERIFIED", "বিএমডিসি ভেরিফাইড")}"
+                                "${doctor.bmdcRegNo} • ${tr(lang, "DEMO: VERIFIED", "ডেমো: ভেরিফাইড")}"
                             } else {
-                                "${doctor.bmdcRegNo} • ${tr(lang, "UNVERIFIED WARNING", "অযাচাইকৃত সতর্কতা")}"
+                                "${doctor.bmdcRegNo} • ${tr(lang, "DEMO: PENDING", "ডেমো: পেন্ডিং")}"
                             },
                             style = MaterialTheme.typography.labelMedium,
                             fontWeight = FontWeight.Bold,
@@ -1172,7 +1207,7 @@ private fun DoctorSpecialistCard(
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Text(
-                        text = tr(lang, "⚠ Audit Notice: ${doctor.bmdcWarningNoteEn}", "⚠ অডিট সতর্কতা: ${doctor.bmdcWarningNoteBn}"),
+                        text = tr(lang, "⚠ Demo Flag: ${doctor.bmdcWarningNoteEn}", "⚠ ডেমো নোট: ${doctor.bmdcWarningNoteBn}"),
                         style = MaterialTheme.typography.bodySmall,
                         fontWeight = FontWeight.Medium,
                         color = MaterialTheme.colorScheme.onSurface,
@@ -1431,8 +1466,8 @@ private fun LiveSerialQueueTab(
                                         Text(
                                             text = tr(
                                                 lang,
-                                                "Patient Escrow Active • Zero 14-Day Refund Wait",
-                                                "রোগী এসক্রো সুরক্ষা চালু • রিফান্ডের জন্য ১৪ দিন অপেক্ষা নয়"
+                                                "Simulated Patient Escrow (Demo Only)",
+                                                "সিমুলেটেড রোগী এসক্রো সুরক্ষা (শুধু ডেমো)"
                                             ),
                                             style = MaterialTheme.typography.titleSmall,
                                             fontWeight = FontWeight.Bold
@@ -1440,8 +1475,8 @@ private fun LiveSerialQueueTab(
                                         Text(
                                             text = tr(
                                                 lang,
-                                                "If a doctor no-shows or is delayed in OT, tap 'Doctor Absent → 100% Refund' for an instant reversal with ৳0 fee deduction.",
-                                                "ডাক্তার চেম্বারে বা কলে না আসলে ১ ক্লিকে কোনো চার্জ কর্তন ছাড়াই (৳০ ফি) ১০০% তাৎক্ষণিক রিফান্ড নিন।"
+                                                "Prototype workflow: Tap 'Doctor Absent → 100% Refund' to record a simulated ৳0-deduction refund claim in Firestore (no real payments).",
+                                                "প্রোটোটাইপ ফ্লো: 'ডাক্তার অনুপস্থিত → ১০০% রিফান্ড' চাপলে ফায়ারস্টোরে একটি সিমুলেটেড ৳০ চার্জের রিফান্ড রেকর্ড তৈরি হবে।"
                                             ),
                                             style = MaterialTheme.typography.bodySmall,
                                             color = MaterialTheme.colorScheme.onSurfaceVariant

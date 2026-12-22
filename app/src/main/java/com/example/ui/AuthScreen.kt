@@ -411,8 +411,8 @@ fun AuthScreen(
                                 Text(
                                     text = tr(
                                         lang,
-                                        "BMDC Live Audit: 5 Verified • 2 Unverified Flagged",
-                                        "বিএমডিসি লাইভ অডিট: ৫ জন ভেরিফাইড • ২ জন আনভেরিফাইড চিহ্নিত"
+                                        "PROTOTYPE DEMO • 5 Simulated Verified • 2 Pending",
+                                        "প্রোটোটাইপ ডেমো • ৫ সিমুলেটেড ভেরিফাইড • ২ পেন্ডিং"
                                     ),
                                     style = MaterialTheme.typography.labelMedium,
                                     color = MaterialTheme.colorScheme.onPrimary
@@ -436,13 +436,46 @@ fun AuthScreen(
                         Text(
                             text = tr(
                                 lang,
-                                "Sign in with Google, Bangladesh Phone Number (+880), or Email + Password to access live hospital serials.",
-                                "গুগল অ্যাকাউন্ট, বাংলাদেশ মোবাইল নম্বর (+৮৮০) অথবা ইমেইল ও পাসওয়ার্ড দিয়ে প্রবেশ করুন।"
+                                "Sign in with Google, or enter sample contact details to explore this prototype with synthetic doctor profiles and simulated chamber queues.",
+                                "গুগল অথবা নমুনা তথ্য দিয়ে প্রবেশ করে সিনথেটিক ডাক্তার প্রোফাইল ও সিমুলেটেড চেম্বার সিরিয়াল প্রোটোটাইপটি দেখুন।"
                             ),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
+                }
+            }
+
+            // Prominent Prototype / Demo Disclaimer Card
+            Surface(
+                shape = RoundedCornerShape(14.dp),
+                color = MaterialTheme.colorScheme.surface,
+                border = BorderStroke(1.5.dp, MaterialTheme.colorScheme.primary),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag("auth_prototype_disclaimer_banner")
+            ) {
+                Row(
+                    modifier = Modifier.padding(14.dp),
+                    verticalAlignment = Alignment.Top
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.VerifiedUser,
+                        contentDescription = "Prototype Demo Notice",
+                        tint = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.size(18.dp)
+                    )
+                    Spacer(modifier = Modifier.width(10.dp))
+                    Text(
+                        text = tr(
+                            lang,
+                            "PROTOTYPE / DEMO DISCLAIMER: All doctor profiles, BMDC badges, hospital names, phone numbers, e-prescriptions, and refund flows shown in this app are synthetic demo data. Simulated badges are NOT official BMDC medical verification.",
+                            "প্রোটোটাইপ / ডেমো সতর্কবার্তা: এই অ্যাপের সকল ডাক্তার প্রোফাইল, বিএমডিসি ব্যাজ, হাসপাতালের নাম, ফোন নম্বর, ই-প্রেসক্রিপশন এবং রিফান্ড ফ্লো সম্পূর্ণ নমুনা (সিনথেটিক) ডাটা। এটি অফিশিয়াল বিএমডিসি যাচাই নয়।"
+                        ),
+                        style = MaterialTheme.typography.bodySmall,
+                        fontWeight = FontWeight.Medium,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
                 }
             }
 
@@ -476,8 +509,8 @@ fun AuthScreen(
                     Text(
                         text = tr(
                             lang,
-                            "Inspect all 7 specialists, BMDC audit status (5 verified, 2 unverified), symptom triage, DGDA generic medicine prices & 6 solved patient issues.",
-                            "লগইন ছাড়াই ৭ জন বিশেষজ্ঞ ডাক্তার, বিএমডিসি অডিট স্ট্যাটাস, লক্ষণ ট্রায়াজ, জেনেরিক ওষুধের দাম এবং ৬টি সমাধান দেখুন।"
+                            "Inspect 7 synthetic demo profiles, simulated verification statuses (5 verified, 2 pending), symptom triage, generic price finder & prototype workflows.",
+                            "লগইন ছাড়াই ৭টি সিনথেটিক ডেমো ডাক্তার প্রোফাইল, সিমুলেটেড ভেরিফিকেশন স্ট্যাটাস, লক্ষণ ট্রায়াজ, ওষুধের নমুনা দাম এবং প্রোটোটাইপ ফ্লো দেখুন।"
                         ),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -565,7 +598,7 @@ fun AuthScreen(
                                 onValueChange = { emailInput = it },
                                 leadingIcon = { Icon(Icons.Default.Email, contentDescription = null) },
                                 label = { Text(tr(lang, "Email Address", "ইমেইল অ্যাড্রেস")) },
-                                placeholder = { Text("patient.bd@shebadoc.com") },
+                                placeholder = { Text("demo.patient@example.com") },
                                 singleLine = true,
                                 shape = RoundedCornerShape(12.dp),
                                 modifier = Modifier
@@ -588,7 +621,7 @@ fun AuthScreen(
                                     )
                                 )
                             },
-                            placeholder = { Text("+8801711246890") },
+                            placeholder = { Text("+8801700000000") },
                             singleLine = true,
                             shape = RoundedCornerShape(12.dp),
                             modifier = Modifier
